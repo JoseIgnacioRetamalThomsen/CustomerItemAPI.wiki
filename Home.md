@@ -165,9 +165,57 @@ Date: Thu, 04 Dec 2025 19:21:18 GMT
 `curl -i -X PATCH http://localhost:8080/customers/6 \
      -H "Content-Type: application/json" \
      -d '{
-           "id": 6,
-           "name": "AliceUpdated",
-           "lastName": "Smith",
-           "gender": "F",
-           "email": "alice.updated@example.com"
+           "name": "AliceUpdated"
+         }'`
+### Response
+`HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 90
+Date: Thu, 04 Dec 2025 20:09:26 GMT
+
+{"id":6,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}`
+### Check get
+`root@PepeLegion:~# curl -i -X GET http://localhost:8080/customers/6
+HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 90
+Date: Thu, 04 Dec 2025 20:12:57 GMT
+
+{"id":6,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}`
+
+## Test-13 Patch missing body
+### Request
+`curl -i -X PATCH http://localhost:8080/customers/6 \
+     -H "Content-Type: application/json" \
+     -d '{}'`
+### Response
+`HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 90
+Date: Thu, 04 Dec 2025 20:29:14 GMT
+
+{"id":6,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}`
+
+### Test-14 Patch not found
+### Request
+`curl -i -X PATCH http://localhost:8080/customers/999 \
+     -H "Content-Type: application/json" \
+     -d '{
+           "name": "Ghost",
+           "lastName": "User",
+           "gender": "X",
+           "email": "ghost@example.com"
+         }'`
+
+### Response
+`curl -i -X PATCH http://localhost:8080/customers/999 \
+     -H "Content-Type: application/json" \
+     -d '{
+           "name": "Ghost",
+           "lastName": "User",
+           "gender": "X",
+           "email": "ghost@example.com"
          }'`
