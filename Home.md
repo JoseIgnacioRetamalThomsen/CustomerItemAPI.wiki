@@ -1,31 +1,23 @@
 # TEST Customers
+| #  | Test Description                | Method | Endpoint             | Expected Result       |
+|----|---------------------------------|--------|--------------------|--------------------|
+| 1  | Add new Customer Success        | POST   | /customers          | 200 OK ✅           |
+| 2  | Create missing name (optional) | POST   | /customers          | 200 OK ✅           |
+| 3  | Create wrong field name         | POST   | /customers          | 200 OK ✅           |
+| 4  | Create bad JSON                 | POST   | /customers          | 400 Bad Request ❌  |
+| 5  | Create empty body               | POST   | /customers          | 400 Bad Request ❌  |
+| 6  | Get customer success            | GET    | /customers/6        | 200 OK ✅           |
+| 7  | Get invalid id                  | GET    | /customers/abc      | 400 Bad Request ❌  |
+| 8  | Get not found                   | GET    | /customers/999      | 404 Not Found ❌    |
+| 9  | Delete success                  | DELETE | /customers/1        | 200 OK ✅           |
+| 10 | Delete invalid id               | DELETE | /customers/abc      | 400 Bad Request ❌  |
+| 11 | Delete not found                | DELETE | /customers/999      | 404 Not Found ❌    |
+| 12 | Patch update name               | PATCH  | /customers/6        | 200 OK ✅           |
+| 13 | Patch missing body              | PATCH  | /customers/6        | 200 OK ✅           |
+| 14 | Patch not found                 | PATCH  | /customers/999      | 404 Not Found ❌    |
+| 15 | Create fail — missing email     | POST   | /customers          | 400 Bad Request ❌  |
+| 16 | Get all customers               | GET    | /customers          | 200 OK ✅           |
 
-<html>
-<body>
-<!--StartFragment--><h2 data-start="219" data-end="239">Overview of Tests</h2>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex w-fit flex-col-reverse">
-# | Test Description | Method | Endpoint | Result
--- | -- | -- | -- | --
-1 | Add new Customer Success | POST | /customers | ✅ 200 OK
-2 | Create missing name (optional) | POST | /customers | ✅ 200 OK
-3 | Create wrong field name | POST | /customers | ✅ 200 OK
-4 | Create bad JSON | POST | /customers | ❌ 400 Bad Request
-5 | Create empty body | POST | /customers | ❌ 400 Bad Request
-6 | Get customer success | GET | /customers/6 | ✅ 200 OK
-7 | Get invalid id | GET | /customers/abc | ❌ 400 Bad Request
-8 | Get not found | GET | /customers/999 | ❌ 404 Not Found
-9 | Delete success | DELETE | /customers/1 | ✅ 200 OK
-10 | Delete invalid id | DELETE | /customers/abc | ❌ 400 Bad Request
-11 | Delete not found | DELETE | /customers/999 | ❌ 404 Not Found
-12 | Patch update name | PATCH | /customers/6 | ✅ 200 OK
-13 | Patch missing body | PATCH | /customers/6 | ✅ 200 OK
-14 | Patch not found | PATCH | /customers/999 | ❌ 404 Not Found
-15 | Create fail — missing email | POST | /customers | ❌ 400 Bad Request
-16 | Get all customers | GET | /customers | ✅ 200 OK
-
-</div></div><!--EndFragment-->
-</body>
-</html>
 
 ## Test-1 Add new Customer Success
 
