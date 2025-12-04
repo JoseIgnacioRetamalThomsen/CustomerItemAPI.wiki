@@ -1,4 +1,31 @@
-# TEST
+# TEST Customers
+
+<html>
+<body>
+<!--StartFragment--><h2 data-start="219" data-end="239">Overview of Tests</h2>
+<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex w-fit flex-col-reverse">
+# | Test Description | Method | Endpoint | Result
+-- | -- | -- | -- | --
+1 | Add new Customer Success | POST | /customers | ✅ 200 OK
+2 | Create missing name (optional) | POST | /customers | ✅ 200 OK
+3 | Create wrong field name | POST | /customers | ✅ 200 OK
+4 | Create bad JSON | POST | /customers | ❌ 400 Bad Request
+5 | Create empty body | POST | /customers | ❌ 400 Bad Request
+6 | Get customer success | GET | /customers/6 | ✅ 200 OK
+7 | Get invalid id | GET | /customers/abc | ❌ 400 Bad Request
+8 | Get not found | GET | /customers/999 | ❌ 404 Not Found
+9 | Delete success | DELETE | /customers/1 | ✅ 200 OK
+10 | Delete invalid id | DELETE | /customers/abc | ❌ 400 Bad Request
+11 | Delete not found | DELETE | /customers/999 | ❌ 404 Not Found
+12 | Patch update name | PATCH | /customers/6 | ✅ 200 OK
+13 | Patch missing body | PATCH | /customers/6 | ✅ 200 OK
+14 | Patch not found | PATCH | /customers/999 | ❌ 404 Not Found
+15 | Create fail — missing email | POST | /customers | ❌ 400 Bad Request
+16 | Get all customers | GET | /customers | ✅ 200 OK
+
+</div></div><!--EndFragment-->
+</body>
+</html>
 
 ## Test-1 Add new Customer Success
 
@@ -33,13 +60,13 @@ Date: Thu, 04 Dec 2025 18:03:09 GMT
          }'`
 
 ### Response
-`curl -i -X POST http://localhost:8080/customers \
-     -H "Content-Type: application/json" \
-     -d '{
-           "lastName": "manazano",
-           "gender": "F",
-           "email": "manzano@example.com"
-         }'`
+`HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 86
+Date: Thu, 04 Dec 2025 20:32:26 GMT
+
+{"id":12,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"}`
 
 ## Test-3 Create wrong field name
 ### Request
@@ -53,18 +80,17 @@ Date: Thu, 04 Dec 2025 18:03:09 GMT
          }'`
 
 ### Response
-`curl -i -X POST http://localhost:8080/customers \
-     -H "Content-Type: application/json" \
-     -d '{
-           "name": "Alice",
-           "sureName": "Smith",
-           "gender": "F",
-           "email": "alice@example.com"
-         }'`
+`HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 81
+Date: Thu, 04 Dec 2025 20:33:06 GMT
+
+{"id":13,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"}`
 
 ## Test-4 create bad json 
 ### Request
-`root@PepeLegion:~# curl -i -X POST http://localhost:8080/customers \
+`curl -i -X POST http://localhost:8080/customers \
      -H "Content-Type: application/json" \
      -d '{ BAD_JSON }'`
 
@@ -83,12 +109,17 @@ Date: Thu, 04 Dec 2025 18:15:38 GMT
      -H "Content-Type: application/json"`
 
 ### Response
-`curl -i -X POST http://localhost:8080/customers \
-     -H "Content-Type: application/json"`
+`HTTP/1.1 400 Bad Request
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 54
+Date: Thu, 04 Dec 2025 20:33:30 GMT
+
+{"ok":false,"error":"Bad format in request","id":null}`
 
 ## Test-6 Get success
 ### Request
-`root@PepeLegion:~# curl -i -X GET http://localhost:8080/customers/6`
+`curl -i -X GET http://localhost:8080/customers/6`
 
 ### Response
 HTTP/1.1 200 OK
@@ -113,7 +144,7 @@ Date: Thu, 04 Dec 2025 18:22:42 GMT
 
 ## Test-8 Get not found
 ### Request
-`root@PepeLegion:~# curl -i -X GET http://localhost:8080/customers/999`
+`curl -i -X GET http://localhost:8080/customers/999`
 ### Response
 `HTTP/1.1 404 Not Found
 Connection: keep-alive
@@ -125,7 +156,7 @@ Date: Thu, 04 Dec 2025 18:38:15 GMT
 
 ## Test-9 Delete
 ### Request
-`root@PepeLegion:~# curl -i -X DELETE http://localhost:8080/customers/1`
+`curl -i -X DELETE http://localhost:8080/customers/1`
 
 ### Response
 `HTTP/1.1 200 OK
@@ -138,7 +169,7 @@ Date: Thu, 04 Dec 2025 19:17:59 GMT
 
 ## Test-10 Delete invalid id
 ### Request
-`root@PepeLegion:~# curl -i -X DELETE http://localhost:8080/customers/abc`
+`curl -i -X DELETE http://localhost:8080/customers/abc`
 ### Response
 `HTTP/1.1 400 Bad Request
 Connection: keep-alive
@@ -149,7 +180,7 @@ Date: Thu, 04 Dec 2025 19:19:32 GMT
 {"ok":false,"error":"Missing or invalid 'id'","id":null}`
 
 ## Test-11 Delete not found
-### Response
+### Request
 `curl -i -X DELETE http://localhost:8080/customers/999`
 ### Response
 `HTTP/1.1 404 Not Found
@@ -158,7 +189,7 @@ Content-Type: application/json
 Content-Length: 50
 Date: Thu, 04 Dec 2025 19:21:18 GMT
 
-{"ok":false,"error":"Not found id= 999","id":null}`
+{"ok":false,"error":"Not found id=999","id":null}`
 
 ## Test-12 Patch update name
 ### Request
@@ -175,6 +206,7 @@ Content-Length: 90
 Date: Thu, 04 Dec 2025 20:09:26 GMT
 
 {"id":6,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}`
+
 ### Check get
 `root@PepeLegion:~# curl -i -X GET http://localhost:8080/customers/6
 HTTP/1.1 200 OK
@@ -211,11 +243,40 @@ Date: Thu, 04 Dec 2025 20:29:14 GMT
          }'`
 
 ### Response
-`curl -i -X PATCH http://localhost:8080/customers/999 \
-     -H "Content-Type: application/json" \
-     -d '{
-           "name": "Ghost",
-           "lastName": "User",
-           "gender": "X",
-           "email": "ghost@example.com"
-         }'`
+`HTTP/1.1 404 Not Found
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 48
+Date: Thu, 04 Dec 2025 20:34:08 GMT
+
+{"ok":false,"error":"Not found id=999","id":999}`
+
+## Test-15 Create fail missing emai
+### Request
+`curl -i -X POST http://localhost:8080/customers \
+  -H "Content-Type: application/json" \
+  -d '{
+        "name": "Alice",
+        "lastName": "Smith",
+        "gender": "F"
+      }'`
+### Response
+`HTTP/1.1 400 Bad Request
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 62
+Date: Thu, 04 Dec 2025 20:50:16 GMT
+
+{"ok":false,"error":"Missing required field: email","id":null}`
+
+## Test-16 Get all
+### Request
+`curl -i -X GET http://localhost:8080/customers`
+### Response
+`HTTP/1.1 200 OK
+Connection: keep-alive
+Transfer-Encoding: chunked
+Content-Type: application/json
+Date: Thu, 04 Dec 2025 20:52:36 GMT
+
+[{"id":13,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"},{"id":8,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"},{"id":5,"name":"Alice","lastName":"Smith","gender":"F","email":"alice@example.com"},{"id":3,"name":null,"lastName":"Doe","gender":"male","email":"john.doe@example.com"},{"id":10,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"},{"id":11,"name":null,"lastName":null,"gender":null,"email":null},{"id":2,"name":null,"lastName":"Doe","gender":"male","email":"john.doe@example.com"},{"id":6,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"},{"id":7,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"},{"id":12,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"},{"id":9,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"},{"id":4,"name":"Alice","lastName":"Smith","gender":"F","email":"alice@example.com"}]`
