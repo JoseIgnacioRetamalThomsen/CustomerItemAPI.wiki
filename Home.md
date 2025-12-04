@@ -23,14 +23,14 @@
 ## Test-1 Add new Customer Success
 
 ### Request
-<pre> ```bashcurl -X POST http://localhost:8080/customers \
+<pre> curl -X POST http://localhost:8080/customers \
      -H "Content-Type: application/json" \
      -d '{
            "name": "Alice",
            "lastName": "Smith",
            "gender": "F",
            "email": "alice@example.com"
-         }'``` </pre>
+         }' </pre>
 
 ### Response
 `HTTP/1.1 200 OK
