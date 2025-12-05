@@ -35,156 +35,204 @@ curl -i -X POST http://localhost:8080/customers \
 ```
 
 ### Response
-`HTTP/1.1 200 OK
+```
+HTTP/1.1 200 OK
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 83
-Date: Thu, 04 Dec 2025 18:03:09 GMT
+Date: Thu, 04 Dec 2025 19:43:05 GMT
 
-{"id":6,"name":"Alice","lastName":"Smith","gender":"F","email":"alice@example.com"}`
+{"id":2,"name":"Alice","lastName":"Smith","gender":"F","email":"alice@example.com"}
+```
 
 ## Test-2 Create missing name
 
 ### Request
-`curl -i -X POST http://localhost:8080/customers \
+```
+curl -i -X POST http://localhost:8080/customers \
      -H "Content-Type: application/json" \
      -d '{
            "lastName": "manazano",
            "gender": "F",
            "email": "manzano@example.com"
-         }'`
+         }'
+
+```
 
 ### Response
-`HTTP/1.1 200 OK
+```
+HTTP/1.1 200 OK
 Connection: keep-alive
 Content-Type: application/json
-Content-Length: 86
-Date: Thu, 04 Dec 2025 20:32:26 GMT
+Content-Length: 85
+Date: Thu, 04 Dec 2025 20:02:10 GMT
 
-{"id":12,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"}`
+{"id":3,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"}
+```
 
 ## Test-3 Create wrong field name
 ### Request
-`curl -i -X POST http://localhost:8080/customers \
+```
+curl -i -X POST http://localhost:8080/customers \
      -H "Content-Type: application/json" \
      -d '{
            "name": "Alice",
            "sureName": "Smith",
            "gender": "F",
            "email": "alice@example.com"
-         }'`
+         }'
+```
+
 
 ### Response
-`HTTP/1.1 200 OK
+```
+HTTP/1.1 200 OK
 Connection: keep-alive
 Content-Type: application/json
-Content-Length: 81
-Date: Thu, 04 Dec 2025 20:33:06 GMT
+Content-Length: 80
+Date: Thu, 04 Dec 2025 20:03:49 GMT
 
-{"id":13,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"}`
+{"id":4,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"}```
 
 ## Test-4 create bad json 
 ### Request
-`curl -i -X POST http://localhost:8080/customers \
+```
+curl -i -X POST http://localhost:8080/customers \
      -H "Content-Type: application/json" \
-     -d '{ BAD_JSON }'`
+     -d '{ BAD_JSON }'
+```
+
 
 ### Response
-`HTTP/1.1 400 Bad Request
+```
+HTTP/1.1 400 Bad Request
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 54
-Date: Thu, 04 Dec 2025 18:15:38 GMT
+Date: Thu, 04 Dec 2025 20:04:22 GMT
 
-{"ok":false,"error":"Bad format in request","id":null}`
+{"ok":false,"error":"Bad format in request","id":null}
+'```
 
 ## Test-5 Create empty body
 ### Request
-`curl -i -X POST http://localhost:8080/customers \
-     -H "Content-Type: application/json"`
+```
+curl -i -X POST http://localhost:8080/customers \
+     -H "Content-Type: application/json"
+```
+
 
 ### Response
-`HTTP/1.1 400 Bad Request
+```
+HTTP/1.1 400 Bad Request
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 54
-Date: Thu, 04 Dec 2025 20:33:30 GMT
+Date: Thu, 04 Dec 2025 20:05:00 GMT
 
-{"ok":false,"error":"Bad format in request","id":null}`
+{"ok":false,"error":"Bad format in request","id":null}
+```
 
 ## Test-6 Get success
 ### Request
-`curl -i -X GET http://localhost:8080/customers/6`
+```
+curl -i -X GET http://localhost:8080/customers/1
+```
 
 ### Response
+```
 HTTP/1.1 200 OK
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 83
-Date: Thu, 04 Dec 2025 18:21:08 GMT
+Date: Thu, 04 Dec 2025 20:06:11 GMT
 
-{"id":6,"name":"Alice","lastName":"Smith","gender":"F","email":"alice@example.com"}
+{"id":1,"name":"Alice","lastName":"Smith","gender":"F","email":"alice@example.com"}
+```
 
 ## Test-7 Get invalid id
 ### Request
-`curl -i -X GET http://localhost:8080/customers/abc`
+```
+curl -i -X GET http://localhost:8080/customers/abc
+```
+
 ### Response
-`HTTP/1.1 400 Bad Request
+```
+HTTP/1.1 400 Bad Request
 Connection: keep-alive
 Content-Type: application/json
-Content-Length: 56
-Date: Thu, 04 Dec 2025 18:22:42 GMT
+Content-Length: 54
+Date: Thu, 04 Dec 2025 20:06:49 GMT
 
-{"ok":false,"error":"Missing or invalid 'id'","id":null}`
+{"ok":false,"error":"Missing or invalid id","id":null}
+```
 
 ## Test-8 Get not found
 ### Request
-`curl -i -X GET http://localhost:8080/customers/999`
+```
+curl -i -X GET http://localhost:8080/customers/999
+```
+
 ### Response
-`HTTP/1.1 404 Not Found
+```
+HTTP/1.1 404 Not Found
 Connection: keep-alive
 Content-Type: application/json
-Content-Length: 49
-Date: Thu, 04 Dec 2025 18:38:15 GMT
+Content-Length: 48
+Date: Thu, 04 Dec 2025 20:07:21 GMT
 
-{"ok":false,"error":"Not found id=999","id":999}`
+{"ok":false,"error":"Not found id=999","id":999}
+```
 
 ## Test-9 Delete
 ### Request
-`curl -i -X DELETE http://localhost:8080/customers/1`
+```
+curl -i -X DELETE http://localhost:8080/customers/1
+```
 
 ### Response
-`HTTP/1.1 200 OK
+```
+HTTP/1.1 200 OK
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 31
-Date: Thu, 04 Dec 2025 19:17:59 GMT
+Date: Thu, 04 Dec 2025 20:10:52 GMT
 
-{"ok":true,"error":null,"id":1}`
+{"ok":true,"error":null,"id":1}
+```
 
 ## Test-10 Delete invalid id
 ### Request
-`curl -i -X DELETE http://localhost:8080/customers/abc`
+```
+curl -i -X DELETE http://localhost:8080/customers/abc
+```
+
 ### Response
-`HTTP/1.1 400 Bad Request
+```
+HTTP/1.1 400 Bad Request
 Connection: keep-alive
 Content-Type: application/json
-Content-Length: 56
-Date: Thu, 04 Dec 2025 19:19:32 GMT
+Content-Length: 54
+Date: Thu, 04 Dec 2025 20:11:26 GMT
 
-{"ok":false,"error":"Missing or invalid 'id'","id":null}`
+{"ok":false,"error":"Missing or invalid id","id":null}
+```
 
 ## Test-11 Delete not found
 ### Request
-`curl -i -X DELETE http://localhost:8080/customers/999`
+```
+curl -i -X DELETE http://localhost:8080/customers/999
+```
 ### Response
-`HTTP/1.1 404 Not Found
+```
+HTTP/1.1 404 Not Found
 Connection: keep-alive
 Content-Type: application/json
-Content-Length: 50
-Date: Thu, 04 Dec 2025 19:21:18 GMT
+Content-Length: 48
+Date: Thu, 04 Dec 2025 20:12:16 GMT
 
-{"ok":false,"error":"Not found id=999","id":null}`
+{"ok":false,"error":"Not found id=999","id":999}
+```
 
 ## Test-12 Patch update name
 ### Request
@@ -246,7 +294,7 @@ Date: Thu, 04 Dec 2025 20:34:08 GMT
 
 {"ok":false,"error":"Not found id=999","id":999}`
 
-## Test-15 Create fail missing emai
+## Test-15 Create fail missing emai;
 ### Request
 `curl -i -X POST http://localhost:8080/customers \
   -H "Content-Type: application/json" \
