@@ -36,7 +36,7 @@ curl -i -X POST http://localhost:8080/customers \
 
 ### Response
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 201 Created
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 83
@@ -61,7 +61,7 @@ curl -i -X POST http://localhost:8080/customers \
 
 ### Response
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 201 Created
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 85
@@ -86,7 +86,7 @@ curl -i -X POST http://localhost:8080/customers \
 
 ### Response
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 200 Created
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 80
