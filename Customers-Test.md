@@ -92,7 +92,8 @@ Content-Type: application/json
 Content-Length: 80
 Date: Thu, 04 Dec 2025 20:03:49 GMT
 
-{"id":4,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"}```
+{"id":4,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"}
+```
 
 ## Test-4 create bad json 
 ### Request
@@ -112,7 +113,7 @@ Content-Length: 54
 Date: Thu, 04 Dec 2025 20:04:22 GMT
 
 {"ok":false,"error":"Bad format in request","id":null}
-'```
+```
 
 ## Test-5 Create empty body
 ### Request
@@ -236,90 +237,122 @@ Date: Thu, 04 Dec 2025 20:12:16 GMT
 
 ## Test-12 Patch update name
 ### Request
-`curl -i -X PATCH http://localhost:8080/customers/6 \
+```
+curl -i -X PATCH http://localhost:8080/customers/2 \
      -H "Content-Type: application/json" \
      -d '{
            "name": "AliceUpdated"
-         }'`
+         }'
+```
+
 ### Response
-`HTTP/1.1 200 OK
-Connection: keep-alive
-Content-Type: application/json
-Content-Length: 90
-Date: Thu, 04 Dec 2025 20:09:26 GMT
-
-{"id":6,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}`
-
-### Check get
-`root@PepeLegion:~# curl -i -X GET http://localhost:8080/customers/6
+```
 HTTP/1.1 200 OK
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 90
-Date: Thu, 04 Dec 2025 20:12:57 GMT
+Date: Thu, 04 Dec 2025 20:37:12 GMT
 
-{"id":6,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}`
+{"id":2,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}
+```
 
-## Test-13 Patch missing body
-### Request
-`curl -i -X PATCH http://localhost:8080/customers/6 \
-     -H "Content-Type: application/json" \
-     -d '{}'`
-### Response
-`HTTP/1.1 200 OK
+### Check get
+```
+curl -i -X GET http://localhost:8080/customers/2
+HTTP/1.1 200 OK
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 90
-Date: Thu, 04 Dec 2025 20:29:14 GMT
+Date: Thu, 04 Dec 2025 20:37:34 GMT
 
-{"id":6,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}`
+{"id":2,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}
+```
+
+## Test-13 Patch missing body
+### Request
+```
+curl -i -X PATCH http://localhost:8080/customers/2 \
+     -H "Content-Type: application/json" \
+     -d '{}'
+```
+
+
+### Response
+```
+HTTP/1.1 200 OK
+Connection: keep-alive
+Content-Type: application/json
+Content-Length: 90
+Date: Thu, 04 Dec 2025 20:39:13 GMT
+
+{"id":2,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"}
+```
 
 ### Test-14 Patch not found
 ### Request
-`curl -i -X PATCH http://localhost:8080/customers/999 \
+```
+curl -i -X PATCH http://localhost:8080/customers/999 \
      -H "Content-Type: application/json" \
      -d '{
            "name": "Ghost",
            "lastName": "User",
            "gender": "X",
            "email": "ghost@example.com"
-         }'`
+         }'
+```
+
+
 
 ### Response
-`HTTP/1.1 404 Not Found
+```
+HTTP/1.1 404 Not Found
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 48
-Date: Thu, 04 Dec 2025 20:34:08 GMT
+Date: Thu, 04 Dec 2025 20:39:49 GMT
 
-{"ok":false,"error":"Not found id=999","id":999}`
+{"ok":false,"error":"Not found id=999","id":999}
+```
 
-## Test-15 Create fail missing emai;
+## Test-15 Create fail missing email
 ### Request
-`curl -i -X POST http://localhost:8080/customers \
+```
+curl -i -X POST http://localhost:8080/customers \
   -H "Content-Type: application/json" \
   -d '{
         "name": "Alice",
         "lastName": "Smith",
         "gender": "F"
-      }'`
+      }'
+```
+
 ### Response
-`HTTP/1.1 400 Bad Request
+```
+HTTP/1.1 400 Bad Request
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 62
-Date: Thu, 04 Dec 2025 20:50:16 GMT
+Date: Thu, 04 Dec 2025 20:40:35 GMT
 
-{"ok":false,"error":"Missing required field: email","id":null}`
+{"ok":false,"error":"Missing required field: email"
+```
 
 ## Test-16 Get all
 ### Request
-`curl -i -X GET http://localhost:8080/customers`
+
+```
+curl -i -X GET http://localhost:8080/customers
+```
+
+``
 ### Response
-`HTTP/1.1 200 OK
+```
+HTTP/1.1 200 OK
 Connection: keep-alive
 Transfer-Encoding: chunked
 Content-Type: application/json
-Date: Thu, 04 Dec 2025 20:52:36 GMT
+Date: Thu, 04 Dec 2025 20:41:15 GMT
 
-[{"id":13,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"},{"id":8,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"},{"id":5,"name":"Alice","lastName":"Smith","gender":"F","email":"alice@example.com"},{"id":3,"name":null,"lastName":"Doe","gender":"male","email":"john.doe@example.com"},{"id":10,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"},{"id":11,"name":null,"lastName":null,"gender":null,"email":null},{"id":2,"name":null,"lastName":"Doe","gender":"male","email":"john.doe@example.com"},{"id":6,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"},{"id":7,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"},{"id":12,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"},{"id":9,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"},{"id":4,"name":"Alice","lastName":"Smith","gender":"F","email":"alice@example.com"}]`
+[{"id":3,"name":null,"lastName":"manazano","gender":"F","email":"manzano@example.com"},{"id":2,"name":"AliceUpdated","lastName":"Smith","gender":"F","email":"alice@example.com"},{"id":4,"name":"Alice","lastName":null,"gender":"F","email":"alice@example.com"}]
+
+```
