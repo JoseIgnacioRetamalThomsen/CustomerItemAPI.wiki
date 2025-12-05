@@ -24,7 +24,7 @@
 
 ### Request
  ```
-bashcurl -i -X POST http://localhost:8080/customers \
+curl -i -X POST http://localhost:8080/customers \
      -H "Content-Type: application/json" \
      -d '{
            "name": "Alice",
