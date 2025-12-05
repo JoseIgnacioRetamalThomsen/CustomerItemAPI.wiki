@@ -1,9 +1,9 @@
 # TEST Customers
 | #  | Test Description                | Method | Endpoint             | Expected Result       | Pass |
 |----|---------------------------------|--------|--------------------|--------------------|------|
-| 1  | Add new Customer Success        | POST   | /customers          | 200 OK              | ✅   |
-| 2  | Create missing name (optional) | POST   | /customers          | 200 OK              | ✅   |
-| 3  | Create wrong field name         | POST   | /customers          | 200 OK              | ✅   |
+| 1  | Add new Customer Success        | POST   | /customers          | 201 Created           | ✅   |
+| 2  | Create missing name (optional) | POST   | /customers          | 201 Created             | ✅   |
+| 3  | Create wrong field name         | POST   | /customers          | 201 Created             | ✅   |
 | 4  | Create bad JSON                 | POST   | /customers          | 400 Bad Request     | ✅   |
 | 5  | Create empty body               | POST   | /customers          | 400 Bad Request     | ✅   |
 | 6  | Get customer success            | GET    | /customers/6        | 200 OK              | ✅   |
