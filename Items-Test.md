@@ -2,7 +2,7 @@
 
 | #  | Test Description              | Method | Endpoint          | Expected Result             | Pass |
 |----|-------------------------------|--------|-------------------|-----------------------------|------|
-| 1  | Create item success           | POST   | /items            | 200 OK                       | ✅ |
+| 1  | Create item success           | POST   | /items            | 201 Created                      | ✅ |
 | 2  | Create missing name           | POST   | /items            | 400 Bad Request              | ✅ |
 | 3  | Create wrong field name       | POST   | /items            | 400 Bad Request              | ✅ |
 | 4  | Create bad JSON               | POST   | /items            | 400 Bad Request              | ✅ |
@@ -33,7 +33,7 @@ curl -i -X POST http://localhost:8080/items \
 ```
 ### Response
 ```
-HTTP/1.1 200 OK
+HTTP/1.1 201 Created
 Connection: keep-alive
 Content-Type: application/json
 Content-Length: 69
