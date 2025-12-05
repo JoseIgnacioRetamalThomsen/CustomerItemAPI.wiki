@@ -259,7 +259,7 @@ Date: Thu, 04 Dec 2025 20:49:22 GMT
 ## Test-13 Patch missing body
 ### Request
 ```
-curl -i -X PATCH http://localhost:8080/items/3 \
+curl -i -X PATCH http://localhost:8080/items/2 \
      -H "Content-Type: application/json" \
      -d '{}'
 
