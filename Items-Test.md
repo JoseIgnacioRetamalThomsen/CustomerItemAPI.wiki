@@ -227,7 +227,7 @@ Date: Thu, 04 Dec 2025 20:32:58 GMT
 ## Test-12 Patch update name
 ### Request
 ```
-curl -i -X PATCH http://localhost:8080/items/3 \
+curl -i -X PATCH http://localhost:8080/items/2 \
      -H "Content-Type: application/json" \
      -d '{
            "name": "PhoneUpdated"
